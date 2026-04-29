@@ -35,7 +35,7 @@ import {
   MatCardSubtitle,
   MatCardContent
 } from '@angular/material/card';
-import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NgClass } from '@angular/common';
 import { EntityNameComponent } from '../../shared/entity-name/entity-name.component';
@@ -56,6 +56,7 @@ import { formatTabLabel } from 'app/shared/utils/format-tab-label.util';
   styleUrls: ['./clients-view.component.scss'],
   imports: [
     ...STANDALONE_SHARED_IMPORTS,
+    MatCard,
     MatCardHeader,
     MatCardTitleGroup,
     MatCardMdImage,
@@ -64,6 +65,7 @@ import { formatTabLabel } from 'app/shared/utils/format-tab-label.util';
     NgClass,
     EntityNameComponent,
     MatIconButton,
+    MatMiniFabButton,
     MatMenuTrigger,
     MatIcon,
     FaIconComponent,

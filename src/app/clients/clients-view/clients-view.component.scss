@@ -6,40 +6,277 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-.account-card {
-  .header {
-    .profile-image-container {
-      .client-image-button {
-        min-width: 26px;
-        padding: 0 6px;
-        margin: 4px;
-        line-height: 25px;
+// Main container with two-column layout - sidebar on RIGHT
+.client-view-container {
+  display: flex;
+  gap: 2px;
+  padding: 0;
+  max-width: 1600px;
+  margin: 0 auto;
+  align-items: flex-start;
+
+  // Main content area (LEFT column)
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    order: 1 !important; // Main content first (left side)
+
+    .account-card {
+      margin: 0;
+      border-radius: 0;
+
+      mat-card-content {
+        padding: 0;
       }
 
-      .signature {
-        color: white;
-        text-align: center;
-        margin: 0;
-        padding: 2%;
+      // Navigation tabs - compact styling
+      .navigation-tabs {
+        margin-bottom: 0;
 
-        &:hover {
+        .mat-mdc-tab-link {
+          min-width: auto;
+          padding: 0 10px;
+          height: 36px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  // Right sidebar - client info panel (RIGHT side)
+  .client-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    order: 2 !important; // Sidebar second (right side)
+
+    .sidebar-card {
+      position: sticky;
+      top: 0;
+      margin: 0;
+      border-radius: 0;
+
+      mat-card-content {
+        padding: 0;
+      }
+
+      // Sidebar header with client name and menu
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        background-color: rgb(245, 245, 245);
+        border-bottom: 1px solid #e0e0e0;
+
+        .fa-stop {
+          flex-shrink: 0;
+        }
+
+        .client-name {
+          flex: 1;
+          margin: 0;
+          font-size: 14px;
+          font-weight: 500;
+          color: #424242;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .menu-button {
+          flex-shrink: 0;
+          width: 28px;
+          height: 28px;
+          line-height: 28px;
+        }
+      }
+
+      // Profile image section
+      .sidebar-image-container {
+        text-align: center;
+        padding: 8px;
+        border-bottom: 1px solid #e0e0e0;
+
+        .sidebar-profile-image {
+          width: 100%;
+          max-width: 180px;
+          height: auto;
+          border-radius: 2px;
+          margin-bottom: 6px;
+        }
+
+        .sidebar-image-actions {
+          display: flex;
+          justify-content: center;
+          gap: 4px;
+          margin-bottom: 4px;
+
+          button {
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+
+            i {
+              font-size: 12px;
+            }
+          }
+        }
+
+        .sidebar-signature {
+          color: #1976d2;
+          text-align: center;
+          margin: 2px 0 0;
           cursor: pointer;
+          font-size: 11px;
+          text-decoration: underline;
+
+          &:hover {
+            color: #1565c0;
+          }
+        }
+      }
+
+      // Client details section
+      .sidebar-details {
+        padding: 6px 10px;
+
+        .detail-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          padding: 4px 0;
+          border-bottom: 1px solid #f0f0f0;
+          gap: 6px;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .detail-label {
+            font-size: 11px;
+            color: #757575;
+            font-weight: 500;
+            flex-shrink: 0;
+            min-width: 70px;
+          }
+
+          .detail-value {
+            font-size: 11px;
+            color: #424242;
+            text-align: right;
+            word-break: break-word;
+            flex: 1;
+          }
         }
       }
     }
   }
 }
 
-.account-overview {
-  color: white;
-  min-width: 85%;
-  margin-left: 10px;
+// Responsive adjustments - maintain desktop layout on mobile
+@media (width <= 1024px) {
+  .client-view-container {
+    flex-direction: row;
+    gap: 2px;
+    padding: 0;
+
+    .main-content {
+      order: 1 !important;
+    }
+
+    .client-sidebar {
+      width: 220px;
+      order: 2 !important;
+
+      .sidebar-card {
+        position: static;
+      }
+    }
+  }
 }
 
-.make-flex {
-  display: flex;
+// Extra small screens
+@media (width <= 480px) {
+  .client-view-container {
+    padding: 0;
+    gap: 0;
+
+    .main-content {
+      order: 1 !important;
+    }
+
+    .client-sidebar {
+      width: 180px;
+      order: 2 !important;
+
+      .sidebar-card {
+        .sidebar-header {
+          padding: 6px 8px;
+
+          .client-name {
+            font-size: 12px;
+          }
+        }
+
+        .sidebar-details {
+          padding: 4px 8px;
+
+          .detail-row {
+            .detail-label {
+              min-width: 60px;
+              font-size: 10px;
+            }
+
+            .detail-value {
+              font-size: 10px;
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
-.mat-card-title-group {
-  width: 100%;
+// Dark theme support
+.dark-theme {
+  .client-sidebar {
+    .sidebar-card {
+      background-color: #2c2f36;
+
+      .sidebar-header {
+        background-color: #303135;
+        border-bottom-color: #444;
+
+        .client-name {
+          color: #e2e2e5;
+        }
+      }
+
+      .sidebar-image-container {
+        border-bottom-color: #444;
+
+        .sidebar-signature {
+          color: #5ba2ec;
+
+          &:hover {
+            color: #7bb8f0;
+          }
+        }
+      }
+
+      .sidebar-details {
+        .detail-row {
+          border-bottom-color: #444;
+
+          .detail-label {
+            color: #9e9e9e;
+          }
+
+          .detail-value {
+            color: #e2e2e5;
+          }
+        }
+      }
+    }
+  }
 }

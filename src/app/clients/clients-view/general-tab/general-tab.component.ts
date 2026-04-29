@@ -39,6 +39,8 @@ import { DateFormatPipe } from '../../../pipes/date-format.pipe';
 import { FormatNumberPipe } from '../../../pipes/format-number.pipe';
 import { CurrencyPipe } from '@angular/common';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatIcon } from '@angular/material/icon';
 import { ReportsService } from 'app/reports/reports.service';
 import { SettingsService } from 'app/settings/settings.service';
 import { Subject } from 'rxjs';
@@ -78,7 +80,11 @@ import { LoanProductService } from 'app/products/loan-products/services/loan-pro
     AccountsFilterPipe,
     DateFormatPipe,
     FormatNumberPipe,
-    CurrencyPipe
+    CurrencyPipe,
+    MatMenu,
+    MatMenuItem,
+    MatMenuTrigger,
+    MatIcon
   ]
 })
 export class GeneralTabComponent implements OnDestroy {
@@ -266,6 +272,8 @@ export class GeneralTabComponent implements OnDestroy {
 
   /** Client Id */
   clientid: any;
+  /** Client View Data */
+  clientViewData: any;
 
   /**
    * @param {ActivatedRoute} route Activated Route
@@ -288,6 +296,9 @@ export class GeneralTabComponent implements OnDestroy {
         this.collaterals = data.clientCollateralData ?? [];
 
         this.clientid = this.route.parent.snapshot.params['clientId'];
+
+        // Get client view data from parent route
+        this.clientViewData = this.route.parent.snapshot.data['clientViewData'];
 
         // Compute performance history from accounts data
         this.computePerformanceHistory(data.clientAccountsData ?? { loanAccounts: [], savingsAccounts: [] });
@@ -436,5 +447,32 @@ export class GeneralTabComponent implements OnDestroy {
         ...account
       });
     });
+  }
+
+  /**
+   * Performs action button/option action.
+   * @param {string} name action name.
+   */
+  doAction(name: string) {
+    switch (name) {
+      case 'Add Charge':
+        this.router.navigate([`../actions/${name}`], { relativeTo: this.route });
+        break;
+      case 'Transfer Client':
+      case 'Close':
+      case 'Update Default Savings':
+        this.router.navigate([`../actions/${name}`], { relativeTo: this.route });
+        break;
+      case 'Assign Staff':
+      case 'Unassign Staff':
+      case 'Create Collateral':
+      case 'Upload Signature':
+      case 'Delete Signature':
+      case 'Client Screen Reports':
+      case 'Create Standing Instructions':
+      case 'View Standing Instructions':
+        this.router.navigate([`../actions/${name}`], { relativeTo: this.route });
+        break;
+    }
   }
 }
