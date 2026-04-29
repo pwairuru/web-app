@@ -13,7 +13,7 @@
       <mat-label>{{ 'labels.inputs.SMS Provider' | translate }}</mat-label>
       <mat-select formControlName="providerId">
         <mat-option *ngFor="let provider of smsProviders" [value]="provider.id">
-          {{ provider.value }}
+          {{ provider.providerName }}
         </mat-option>
       </mat-select>
     </mat-form-field>

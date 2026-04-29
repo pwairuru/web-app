@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-// Custom material palette
+// Custom material palette (we'll override primary directly)
 @use 'material-palette' as *;
 
 // Plus imports for other components in your app.
@@ -26,9 +26,77 @@ $mifosx-typography-level: mat.m2-define-typography-level(
 
 /* ################################## Light theme ################################### */
 
+// 🔥 Explicitly define burnt orange (#CC6328) as the primary palette
+$somo-burnt-orange-palette: (
+  50: #fdf5f1,
+  100: #f9d7c7,
+  200: #f4b89c,
+  300: #ef9971,
+  400: #CC6328, // <-- exact brand color
+  500: #b85824,
+  600: #a44e20,
+  700: #90431c,
+  800: #7c3918,
+  900: #682e14,
+  A100: #ffdbcc,
+  A200: #ffad80,
+  A400: #ff7e33,
+  A700: #e66b28,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #000000,
+    400: #ffffff,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #ffffff,
+  )
+);
+
+// Use yellow as accent (from brand guidelines: #FFC83B)
+$somo-yellow-palette: (
+  50: #fffdf7,
+  100: #fff5c2,
+  200: #ffec8c,
+  300: #ffe356,
+  400: #FFC83B,
+  500: #e6b228,
+  600: #cc9f23,
+  700: #b38c1e,
+  800: #997919,
+  900: #806614,
+  A100: #ffffff,
+  A200: #fff5c2,
+  A400: #FFC83B,
+  A700: #b38c1e,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #000000,
+    400: #000000,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #ffffff,
+  )
+);
+
 $mifosx-color-config: (
-  primary: mat.m2-define-palette($primary-palette),
-  accent: mat.m2-define-palette($accent-palette),
+  primary: mat.m2-define-palette($somo-burnt-orange-palette, 400, 200, 600),
+  accent: mat.m2-define-palette($somo-yellow-palette, 400, 200, 600),
   warn: mat.m2-define-palette(mat.$m2-red-palette)
 );
 
@@ -64,9 +132,10 @@ $mifosx-app-theme: mat.m2-define-light-theme(
 
 /* ################################## Dark theme ################################### */
 
+// For dark theme, use same burnt orange as primary (can be adjusted if needed)
 $mifosx-dark-color-config: (
-  primary: mat.m2-define-palette($dark-primary-palette),
-  accent: mat.m2-define-palette($dark-accent-palette),
+  primary: mat.m2-define-palette($somo-burnt-orange-palette, 400, 200, 600),
+  accent: mat.m2-define-palette($somo-yellow-palette, 400, 200, 600),
   warn: mat.m2-define-palette(mat.$m2-red-palette)
 );
 

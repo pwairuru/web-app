@@ -42,8 +42,8 @@
               "src/main.scss",
               {
                 "inject": false,
-                "input": "src/theme/mifosx-theme.scss",
-                "bundleName": "mifosx-theme"
+                "input": "src/theme/somo-theme.scss",
+                "bundleName": "somo-theme"
               }
             ],
             "scripts": [],

@@ -1,0 +1,152 @@
+@use '@angular/material' as mat;
+
+// ====== 1. DEFINE BRAND COLORS ======
+
+// PRIMARY: Burnt Orange (#CC6328)
+$somo-primary-palette: mat.m2-define-palette(
+  (
+    50: #fdf5f1,
+    100: #f9d7c7,
+    200: #f4b89c,
+    300: #ef9971,
+    400: #CC6328, // <-- PRIMARY: Burnt Orange
+    500: #b85824,
+    600: #a44e20,
+    700: #90431c,
+    800: #7c3918,
+    900: #682e14,
+    A100: #f9d7c7,
+    A200: #ef9971,
+    A400: #CC6328,
+    A700: #90431c,
+    contrast: (
+      50: #000000,
+      100: #000000,
+      200: #000000,
+      300: #000000,
+      400: #ffffff,
+      500: #ffffff,
+      600: #ffffff,
+      700: #ffffff,
+      800: #ffffff,
+      900: #ffffff,
+      A100: #000000,
+      A200: #000000,
+      A400: #ffffff,
+      A700: #ffffff,
+    )
+  ),
+  400, // default
+  200, // lighter
+  600  // darker
+);
+
+// ACCENT: Yellow (#FFC83B)
+$somo-accent-palette: mat.m2-define-palette(
+  (
+    50: #fffdf7,
+    100: #fff5c2,
+    200: #ffec8c,
+    300: #ffe356,
+    400: #FFC83B, // <-- ACCENT: Yellow
+    500: #e6b228,
+    600: #cc9f23,
+    700: #b38c1e,
+    800: #997919,
+    900: #806614,
+    A100: #ffffff,
+    A200: #fff5c2,
+    A400: #FFC83B,
+    A700: #b38c1e,
+    contrast: (
+      50: #000000,
+      100: #000000,
+      200: #000000,
+      300: #000000,
+      400: #000000,
+      500: #ffffff,
+      600: #ffffff,
+      700: #ffffff,
+      800: #ffffff,
+      900: #ffffff,
+      A100: #000000,
+      A200: #000000,
+      A400: #000000,
+      A700: #ffffff,
+    )
+  ),
+  400,
+  200,
+  600
+);
+
+// WARN: Red (#C4233C)
+$somo-warn-palette: mat.m2-define-palette(
+  (
+    50: #fdf1f2,
+    100: #f8c1c7,
+    200: #f2919c,
+    300: #ec6171,
+    400: #C4233C,
+    500: #af1f36,
+    600: #9a1b2f,
+    700: #851729,
+    800: #701322,
+    900: #5b0f1c,
+    A100: #f8c1c7,
+    A200: #ec6171,
+    A400: #C4233C,
+    A700: #851729,
+    contrast: (
+      50: #000000,
+      100: #000000,
+      200: #000000,
+      300: #ffffff,
+      400: #ffffff,
+      500: #ffffff,
+      600: #ffffff,
+      700: #ffffff,
+      800: #ffffff,
+      900: #ffffff,
+      A100: #000000,
+      A200: #ffffff,
+      A400: #ffffff,
+      A700: #ffffff,
+    )
+  ),
+  400,
+  200,
+  600
+);
+
+// ====== 2. COLOR CONFIGURATION ======
+$somo-color-config: (
+  primary: $somo-primary-palette,
+  accent: $somo-accent-palette,
+  warn: $somo-warn-palette
+);
+
+// ====== 3. TYPOGRAPHY CONFIG ======
+// Note: Proxima Nova is not web-safe; ensure it's loaded separately
+//$somo-typography: mat.define-typography-config(
+//  $font-family: 'Proxima Nova, Calibri, sans-serif'
+//);
+
+// ====== 4. LIGHT THEME DEFINITION ======
+$somo-theme: mat.m2-define-light-theme(
+  (
+    color: $somo-color-config,
+    //typography: $somo-typography,
+    density: 0
+  )
+);
+
+// ====== 5. APPLY THEME ======
+.somo-theme {
+  @include mat.all-component-colors($somo-theme);
+  @include mat.all-component-typographies($somo-theme);
+  @include mat.all-component-densities($somo-theme);
+
+  // Enforce brand font stack
+  font-family: 'Proxima Nova', 'Calibri', sans-serif;
+}

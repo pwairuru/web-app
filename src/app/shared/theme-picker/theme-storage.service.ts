@@ -39,7 +39,8 @@ export class ThemeStorageService {
       'indigo-pink-theme',
       'deeppurple-amber-theme',
       'pink-bluegrey-theme',
-      'purple-green-theme'
+      'purple-green-theme',
+      'somo-theme'
     );
 
     if (!theme.isDefault) {
@@ -66,6 +67,8 @@ export class ThemeStorageService {
         return 'pink-bluegrey-theme';
       case 'purple-green.css':
         return 'purple-green-theme';
+      case 'somo-theme.css':
+        return 'somo-theme';
       default:
         return '';
     }

@@ -38,9 +38,9 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class ThemePickerComponent implements OnInit {
   /** Default theme for the application. */
   currentTheme: Theme = {
-    href: 'denim-yellowgreen.css',
-    primary: '#1074B9',
-    accent: '#B4D575',
+    href: 'somo-theme.css',
+    primary: '#cd541f',
+    accent: '#fbc325',
     isDark: false,
     isDefault: true
   };
@@ -51,6 +51,12 @@ export class ThemePickerComponent implements OnInit {
       href: 'pictonblue-yellowgreen.css',
       primary: '#1DAEEC',
       accent: '#B4D575',
+      isDark: false
+    },
+    {
+      href: 'somo-theme.css',
+      primary: '#cd541f',
+      accent: '#fbc325',
       isDark: false
     },
     {
