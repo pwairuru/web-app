@@ -162,7 +162,8 @@ export class MakeAccountTransfersComponent implements OnInit, AfterViewInit {
         [
           Validators.required,
           Validators.min(0.01),
-          this.amountExceedsBalanceValidator.bind(this)]
+          ...(this.accountType !== 'fromloans' ? [this.amountExceedsBalanceValidator.bind(this)] : [])
+        ]
       ],
       transferDate: [
         this.settingsService.businessDate,
@@ -285,6 +286,10 @@ export class MakeAccountTransfersComponent implements OnInit, AfterViewInit {
    * Submits the standing instructions form
    */
   submit() {
+    if (!this.interbank && this.makeAccountTransferForm.invalid) {
+      this.makeAccountTransferForm.markAllAsTouched();
+      return;
+    }
     this.interbank ? this.makeInterbankTransfer() : this.makeTransfer();
   }
 

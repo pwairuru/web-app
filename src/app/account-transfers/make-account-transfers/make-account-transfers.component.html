@@ -208,6 +208,22 @@
           </mat-form-field>
         </div>
       </form>
+
+      <mat-card-actions *ngIf="!interbank" class="action-buttons">
+        <button type="button" mat-raised-button [routerLink]="['../..']" class="cancel-button">
+          {{ 'labels.buttons.Cancel' | translate }}
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="submit()"
+          *mifosxHasPermission="'CREATE_ACCOUNTTRANSFER'"
+          class="primary-button"
+        >
+          {{ 'labels.buttons.Submit' | translate }}
+        </button>
+      </mat-card-actions>
+
       <mifosx-make-account-interbank-transfers
         *ngIf="interbank && interbankTransferForm"
         [makeAccountTransferForm]="makeAccountTransferForm"
