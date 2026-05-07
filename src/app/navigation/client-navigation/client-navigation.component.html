@@ -99,7 +99,7 @@
       <mifosx-loan-account-table [loanAccountData]="clientAccountsData.loanAccounts"></mifosx-loan-account-table>
     </mat-tab>
 
-    <mat-tab label="Savings Accounts" *ngIf="clientAccountsData && clientAccountsData.savingsAccounts">
+    <mat-tab label="Grants" *ngIf="clientAccountsData && clientAccountsData.savingsAccounts">
       <mifosx-savings-account-table
         [savingsAccountData]="clientAccountsData.savingsAccounts"
       ></mifosx-savings-account-table>

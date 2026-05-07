@@ -24,6 +24,7 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class GeneralTabComponent {
   isLoading = true;
   isActive = false;
+  showInterestSections = false;
   entityType: string;
 
   savingsAccountData: any;

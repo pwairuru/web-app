@@ -30,18 +30,11 @@ export class SavingsButtonsConfiguration {
         this.buttonsArray = [];
         if (!substatus.block) {
           if (!substatus.blockCredit) {
-            this.buttonsArray.push(
-              {
-                name: 'Deposit',
-                icon: 'arrow-up',
-                taskPermissionName: 'DEPOSIT_SAVINGSACCOUNT'
-              },
-              {
-                name: 'Block Deposit',
-                icon: 'lock',
-                taskPermissionName: 'BLOCKDEPOSIT_SAVINGSACCOUNT'
-              }
-            );
+            this.buttonsArray.push({
+              name: 'Deposit',
+              icon: 'arrow-up',
+              taskPermissionName: 'DEPOSIT_SAVINGSACCOUNT'
+            });
           } else {
             this.buttonsArray.push({
               name: 'Unblock Deposit',
@@ -50,18 +43,11 @@ export class SavingsButtonsConfiguration {
             });
           }
           if (!substatus.blockDebit) {
-            this.buttonsArray.push(
-              {
-                name: 'Withdrawal',
-                icon: 'arrow-down',
-                taskPermissionName: 'WITHDRAWAL_SAVINGSACCOUNT'
-              },
-              {
-                name: 'Block Withdrawal',
-                icon: 'lock',
-                taskPermissionName: 'BLOCKWITHDRAWAL_SAVINGSACCOUNT'
-              }
-            );
+            this.buttonsArray.push({
+              name: 'Withdrawal',
+              icon: 'arrow-down',
+              taskPermissionName: 'WITHDRAWAL_SAVINGSACCOUNT'
+            });
           } else {
             this.buttonsArray.push({
               name: 'Unblock Withdrawal',
@@ -69,28 +55,6 @@ export class SavingsButtonsConfiguration {
               taskPermissionName: 'UNBLOCKWITHDRAWAL_SAVINGSACCOUNT'
             });
           }
-          this.buttonsArray = this.buttonsArray.concat([
-            {
-              name: 'Block Account',
-              icon: 'lock',
-              taskPermissionName: 'BLOCK_SAVINGSACCOUNT'
-            },
-            {
-              name: 'Hold Amount',
-              icon: 'lock',
-              taskPermissionName: 'HOLDAMOUNT_SAVINGSACCOUNT'
-            },
-            {
-              name: 'Calculate Interest',
-              icon: 'table',
-              taskPermissionName: 'CALCULATEINTEREST_SAVINGSACCOUNT'
-            },
-            {
-              name: 'Post Interest As On',
-              icon: 'arrow-right',
-              taskPermissionName: 'POSTINTEREST_SAVINGSACCOUNT'
-            }
-          ]);
         } else {
           this.buttonsArray = [
             {
@@ -143,14 +107,6 @@ export class SavingsButtonsConfiguration {
     switch (status) {
       case 'Active':
         this.optionArray = [
-          {
-            name: 'Post Interest',
-            taskPermissionName: 'POSTINTEREST_SAVINGSACCOUNT'
-          },
-          {
-            name: 'Add Charge',
-            taskPermissionName: 'CREATE_SAVINGSACCOUNTCHARGE'
-          },
           {
             name: 'Close',
             taskPermissionName: 'CLOSE_SAVINGSACCOUNT'

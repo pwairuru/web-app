@@ -38,7 +38,7 @@
             <td>{{ 'labels.inputs.Currency' | translate }}</td>
             <td>{{ savingsAccountData.currency.name }} [{{ savingsAccountData.currency.code }}]</td>
           </tr>
-          <tr>
+          <tr *ngIf="showInterestSections">
             <td>{{ 'labels.inputs.Nominal Interest Rate' | translate }}</td>
             <td class="r-amount">
               <span *ngIf="savingsAccountData.nominalAnnualInterestRate"
@@ -81,7 +81,7 @@
               {{ savingsAccountData.summary.totalDeposits | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
             </td>
           </tr>
-          <tr *ngIf="savingsAccountData.summary.totalInterestEarned >= 0">
+          <tr *ngIf="savingsAccountData.summary.totalInterestEarned >= 0 && showInterestSections">
             <td>{{ 'labels.inputs.Total Interest Earned' | translate }}</td>
             <td class="r-amount">
               {{ savingsAccountData.summary.totalInterestEarned | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
@@ -114,25 +114,25 @@
             {{ savingsAccountData.summary.totalAnnualFees | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
           </td>
         </tr>
-        <tr *ngIf="savingsAccountData.summary.totalInterestEarned >= 0">
+        <tr *ngIf="savingsAccountData.summary.totalInterestEarned >= 0 && showInterestSections">
           <td>{{ 'labels.inputs.Interest Earned' | translate }}</td>
           <td class="r-amount">
             {{ savingsAccountData.summary.totalInterestEarned | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
           </td>
         </tr>
-        <tr *ngIf="savingsAccountData.summary.totalInterestPosted">
+        <tr *ngIf="savingsAccountData.summary.totalInterestPosted && showInterestSections">
           <td>{{ 'labels.inputs.Interest Posted' | translate }}</td>
           <td class="r-amount">
             {{ savingsAccountData.summary.totalInterestPosted | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
           </td>
         </tr>
-        <tr *ngIf="savingsAccountData.summary.interestNotPosted >= 0">
+        <tr *ngIf="savingsAccountData.summary.interestNotPosted >= 0 && showInterestSections">
           <td>{{ 'labels.inputs.Interest Earned Not Posted' | translate }}</td>
           <td class="r-amount">
             {{ savingsAccountData.summary.interestNotPosted | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
           </td>
         </tr>
-        <tr *ngIf="savingsAccountData.summary.totalOverdraftInterestDerived">
+        <tr *ngIf="savingsAccountData.summary.totalOverdraftInterestDerived && showInterestSections">
           <td>{{ 'labels.inputs.Interest On Overdraft' | translate }}</td>
           <td class="r-amount">
             {{
@@ -141,29 +141,29 @@
             }}
           </td>
         </tr>
-        <tr *ngIf="savingsAccountData.summary.interestNotPosted < 0">
+        <tr *ngIf="savingsAccountData.summary.interestNotPosted < 0 && showInterestSections">
           <td>{{ 'labels.inputs.Overdraft Interest Not Posted' | translate }}</td>
           <td class="r-amount">
             {{ savingsAccountData.summary.interestNotPosted | currency: currency.code : 'symbol-narrow' : '1.2-2' }}
           </td>
         </tr>
-        <tr *ngIf="savingsAccountData.nominalAnnualInterestRate">
+        <tr *ngIf="savingsAccountData.nominalAnnualInterestRate && showInterestSections">
           <td>{{ 'labels.inputs.Nominal Interest Rate' | translate }}</td>
           <td class="r-amount">{{ savingsAccountData.nominalAnnualInterestRate | formatNumber }} %</td>
         </tr>
-        <tr>
+        <tr *ngIf="showInterestSections">
           <td>{{ 'labels.inputs.Interest Compounding Period' | translate }}</td>
           <td>{{ savingsAccountData.interestCompoundingPeriodType.value | translateKey: 'catalogs' }}</td>
         </tr>
-        <tr>
+        <tr *ngIf="showInterestSections">
           <td>{{ 'labels.inputs.Interest Posting Period' | translate }}</td>
           <td>{{ savingsAccountData.interestPostingPeriodType.value | translateKey: 'catalogs' }}</td>
         </tr>
-        <tr>
+        <tr *ngIf="showInterestSections">
           <td>{{ 'labels.inputs.Interest Calculated Using' | translate }}</td>
           <td>{{ savingsAccountData.interestCalculationType.value | translateKey: 'catalogs' }}</td>
         </tr>
-        <tr>
+        <tr *ngIf="showInterestSections">
           <td>{{ 'labels.inputs.Days in Year' | translate }}</td>
           <td>{{ savingsAccountData.interestCalculationDaysInYearType.value | translateKey: 'catalogs' }}</td>
         </tr>
